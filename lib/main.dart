@@ -29,18 +29,22 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
   String _expression = '';
   String _result = '';
 
-  void _onButtonPressed(String value) {
-    setState(() {
-      if (value == 'C') {
-        _expression = '';
-        _result = '';
-      } else if (value == '=') {
-        _calculateResult();
-      } else {
-        _expression += value;
+void _onButtonPressed(String value) {
+  setState(() {
+    if (value == 'C') {
+      _expression = '';
+      _result = '';
+    } else if (value == '<-') {
+      if (_expression.isNotEmpty) {
+        _expression = _expression.substring(0, _expression.length - 1);
       }
-    });
-  }
+    } else if (value == '=') {
+      _calculateResult();
+    } else {
+      _expression += value;
+    }
+  });
+}
 
   void _calculateResult() {
     try {
